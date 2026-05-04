@@ -19,7 +19,8 @@ class TestInventoryApp(unittest.TestCase):
             self.driver = webdriver.Chrome(options=chrome_options)
         
         self.driver.implicitly_wait(10)
-        self.base_url = "http://127.0.0.1:5000"
+        import os
+        self.base_url = os.environ.get("APP_URL", "http://127.0.0.1:5000")
 
     def tearDown(self):
         self.driver.quit()
